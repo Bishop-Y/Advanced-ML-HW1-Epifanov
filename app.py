@@ -117,7 +117,7 @@ def show_weights(weights):
 bundle = load_model()
 st.title('Оценка стоимости автомобиля')
 st.caption('Линейная модель с логарифмированием цены.')
-prediction_tab, eda_tab, weights_tab = st.tabs(['Прогноз', 'Данные', 'Коэффициенты'])
+prediction_tab, eda_tab, weights_tab = st.tabs(['Прогноз', 'Графики', 'Коэффициенты'])
 
 with prediction_tab:
     required = ['name', 'year', 'km_driven', 'fuel', 'seller_type', 'transmission',
