@@ -111,7 +111,6 @@ def show_weights(weights):
     fig.tight_layout()
     st.pyplot(fig)
     plt.close(fig)
-    st.caption('Числовые признаки стандартизованы, категории закодированы OHE. Коэффициенты категорий считаются относительно опорной категории; это не причинные эффекты.')
     st.dataframe(weights.rename('Коэффициент').to_frame())
 
 
@@ -125,6 +124,14 @@ with prediction_tab:
                 'owner', 'mileage', 'engine', 'max_power', 'torque', 'seats']
     st.write('Загрузите CSV в исходном формате задания. Столбец selling_price не требуется.')
     st.caption('Нужные столбцы: ' + ', '.join(required))
+    example = pd.DataFrame([
+        ['Maruti Swift Dzire VDI', 2014, 145500, 'Diesel', 'Individual', 'Manual',
+         'First Owner', '23.4 kmpl', '1248 CC', '74 bhp', '190Nm@ 2000rpm', 5],
+        ['Hyundai i20 Sportz Diesel', 2010, 127000, 'Diesel', 'Individual', 'Manual',
+         'First Owner', '23.0 kmpl', '1396 CC', '90 bhp', '22.4 kgm at 1750-2750rpm', 5],
+    ], columns=required)
+    st.download_button('Скачать пример CSV', example.to_csv(index=False).encode('utf-8'),
+                       file_name='example.csv', mime='text/csv', on_click='ignore')
     uploaded = st.file_uploader('CSV с автомобилями', type='csv')
     
     if uploaded is not None:
