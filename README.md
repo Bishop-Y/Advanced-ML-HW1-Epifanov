@@ -66,6 +66,4 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-В одной папке с `app.py` должен лежать `model.pickle`. Графики строятся кодом на тренировочных данных из задания; для их первой загрузки нужен интернет. Ноутбуки рядом с приложением находятся по расширению `.ipynb`, их имя и сохранённые картинки не влияют на построение графиков.
-
 [Ссылка на Streamlit Community Cloud](https://advanced-ml-hw1-epifanov-nnkzq3jyhb6dbsr5n8phfv.streamlit.app)
